@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="/apple-touch-icon.png" />
+
+    <meta name="apple-mobile-web-app-title" content="Waqas Ishaque">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Particle Animation #01</title>
+
+    
+  
+  
+  <link rel='stylesheet' href='https://use.fontawesome.com/releases/v5.6.1/css/all.css'>
+  
+<style>
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    position: relative;
+    background-color: #101010;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+#wrap {
+    height: 100%;
+    width: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    letter-spacing: .05em;
+    font-size: 28px;
+    animation: zoomIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zoomIn {
+    0% {
+        transform: scale3d(0, 0, 1);
+    }
+    100% {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    letter-spacing: .05em;
+    font-size: 28px;
+    animation: shake 2s linear infinite;
+    opacity: 0;
+}
+
+@keyframes shake {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    5% {
+        transform: translate3d(-10px, 10px, 0);
+    }
+    10% {
+        transform: translate3d(10px, -10px, 0);
+    }
+    15% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    font-size: 30px;
+    opacity: 0;
+    animation: fadeIn 3s ease-in-out 10s forwards;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+li {
+    list-style: none;
+}
+
+li:not(:first-of-type) {
+    margin: 0 18px 0 0;
+}
+
+a {
+    color: #fff;
+}
+
+.img {
+    position: relative;
+}
+
+.img::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -32px;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 6px;
+    height: 6px;
+    vertical-align: middle;
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    transform: rotate(45deg);
+}
+
+.clip {
+    width: 40px;
+    margin: 0 34px 0 0;
+    clip-path: circle(18px at center);
+}
+
+img {
+    max-width: 100%;
+    width: 100%;
+    vertical-align: middle;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div id="wrap">
+    <canvas id="canvas">
+        canvas not support
+    </canvas>
+</div>
+<h1></h1>
+<p>Drag</p>
+<ul>
+    <li class="img">
+        <div class="clip">
+            <img src="./assets/images/img.jpg" alt="">
+        </div>
+    </li>
+    <li>
+        <a href="https://waqasishaque.me" target="_blank">
+            <i class="fab fa-codepen"></i>
+        </a>
+    </li>
+    <li>
+        <a href="https://github.com/WaqasIshaque1" target="_blank">
+            <i class="fab fa-github"></i>
+        </a>
+    </li>
+    <li>
+        <a href="https://x.com/w4qa5" target="_blank">
+            <i class="fab fa-twitter"></i>
+        </a>
+    </li>
+</ul>
+  
+    <script id="rendered-js" >
+class Utils {
+  static norm(value, min, max) {
+    return (value - min) / (max - min);
+  }
+  static lerp(norm, min, max) {
+    return (max - min) * norm + min;
+  }
+  static map(value, sourceMin, sourceMax, destMin, destMax) {
+    return Utils.lerp(Utils.norm(value, sourceMin, sourceMax), destMin, destMax);
+  }
+
+  static clamp(value, min, max) {
+    return Math.min(Math.max(value, Math.min(min, max)), Math.max(min, max));
+  }
+
+  static distance(p0, p1) {
+    var dx = p1.x - p0.x,
+    dy = p1.y - p0.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  static distanceXY(x0, y0, x1, y1) {
+    var dx = x1 - x0,
+    dy = y1 - y0;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  static circleCollision(c0, c1) {
+    return Utils.distance(c0, c1) <= c0.radius + c1.radius;
+  }
+
+  static circlePointCollision(x, y, circle) {
+    return Utils.distanceXY(x, y, circle.x, circle.y) < circle.radius;
+  }
+
+  static pointInRect(x, y, rect) {
+    return Utils.inRange(x, rect.x, rect.x + rect.width) &&
+    Utils.inRange(y, rect.y, rect.y + rect.height);
+  }
+
+  static inRange(value, min, max) {
+    return value >= Math.min(min, max) && value <= Math.max(min, max);
+  }
+
+  static rangeIntersect(min0, max0, min1, max1) {
+    return Math.max(min0, max0) >= Math.min(min1, max1) &&
+    Math.min(min0, max0) <= Math.max(min1, max1);
+  }
+
+  static rectIntersect(r0, r1) {
+    return Utils.rangeIntersect(r0.x, r0.x + r0.width, r1.x, r1.x + r1.width) &&
+    Utils.rangeIntersect(r0.y, r0.y + r0.height, r1.y, r1.y + r1.height);
+  }
+
+  static degreesToRads(degrees) {
+    return degrees / 180 * Math.PI;
+  }
+
+  static radsToDegrees(radians) {
+    return radians * 180 / Math.PI;
+  }
+
+  static randomRange(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  static randomInt(min, max) {
+    return Math.floor(min + Math.random() * (max - min + 1));
+  }
+
+  static randomDist(min, max, iterations) {
+    var total = 0;
+
+    for (var i = 0; i < iterations; i += 1) {
+      total += Utils.randomRange(min, max);
+    }
+    return total / iterations;
+  }
+
+  static randomColor(colors) {
+    return colors[Math.floor(Math.random() * colors.length)];
+  }}
+
+
+const mouse = {};
+const colors = ['#645f5a'];
+
+window.addEventListener('mousemove', function (event) {
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+});
+
+class Particle {
+  constructor(x, y) {
+    this.canvas = document.querySelector('#canvas');
+    this.ctx = canvas.getContext("2d");
+    this.color = Utils.randomColor(colors);
+    this.x = this.canvas.width / 2;
+    this.y = this.canvas.height / 2;
+    this.x2 = Math.random() * this.canvas.width;
+    this.y2 = Math.random() * this.canvas.height;
+    this.radius = Math.random() * 2.5 + 1;
+    this.vx = 0;
+    this.vy = 0;
+    this.vx2 = 0;
+    this.vy2 = 0;
+    this.friction = Math.random() * 0.05 + 0.94;
+    this.speed = 20;
+    this.angle = Math.PI * 2 * Math.random();
+    this.rotationSpeed = Math.random() * .001 + .0015;
+    this.distancex = Utils.randomDist(this.canvas.width / 12, this.canvas.width / 6 + 120, 2);
+    this.distancey = Utils.randomDist(this.canvas.height / 12, this.canvas.height / 1.8 + 200, 6);
+    this.x3 = Math.cos(this.angle) * this.distancex + this.canvas.width / 2;
+    this.y3 = Math.sin(this.angle) * this.distancey + this.canvas.height / 2;
+    this.rotationSpeed = Math.random() * .001 + .0015;
+    this.x4 = x;
+    this.y4 = y;
+    this.ax = (Math.random() - 0.5) * 10;
+    this.ay = (Math.random() - 0.5) * 10;
+  }
+  load() {
+    this.vx = (this.x2 - this.x) / this.speed;
+    this.vy = (this.y2 - this.y) / this.speed;
+    this.x += this.vx;
+    this.y += this.vy;
+  }
+  circle() {
+    this.dist = Utils.distanceXY(this.x, this.y, mouse.x, mouse.y);
+    this.angle += this.rotationSpeed;
+    this.vx = (this.x3 - this.x) / this.speed;
+    this.vy = (this.y3 - this.y) / this.speed;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.x3 = Math.cos(this.angle) * this.distancex + this.canvas.width / 2 + this.vx2;
+    this.y3 = Math.sin(this.angle) * this.distancey + this.canvas.height / 2 + this.vy2;
+    this.vx2 *= this.friction;
+    this.vy2 *= this.friction;
+    if (this.dist < this.radius * 20) {
+      this.vx2 += this.ax * mouse.x;
+      this.vy2 += this.ay * mouse.y;
+    }
+  }
+  font() {
+    this.vx = (this.x4 - this.x) / this.speed;
+    this.vy = (this.y4 - this.y) / this.speed;
+    this.x += this.vx;
+    this.y += this.vy;
+  }
+  draw() {
+    this.ctx.save();
+    this.ctx.beginPath();
+    this.ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+    this.ctx.fillStyle = this.color;
+    this.ctx.fill();
+    this.ctx.restore();
+  }}
+
+
+(() => {
+
+  window.addEventListener('load', function () {
+    init();
+    render01();
+    setTimeout(function () {
+      cancelAnimationFrame(frame01);
+      title.style.opacity = 0;
+      text.style.opacity = 1;
+      render02();
+    }, 3000);
+    setTimeout(function () {
+      cancelAnimationFrame(frame02);
+      text.style.opacity = 0;
+      render03();
+    }, 10000);
+  });
+
+  window.onresize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    particles = [];
+    init();
+  };
+
+  const offscreencanvas = document.createElement('canvas'),
+  offscreenctx = offscreencanvas.getContext('2d'),
+  canvas = document.querySelector('#canvas'),
+  ctx = canvas.getContext('2d'),
+  body = document.querySelector('body'),
+  title = document.querySelector('h1'),
+  text = document.querySelector('p');
+
+
+  body.classList.add('active');
+
+  let amount = 0,particles = [],frame01 = 0,frame02 = 0;
+
+  function init() {
+
+    // RequestAnimationFrame
+    (function () {
+      const requestAnimationFrame = window.requestAnimationFrame ||
+      window.mozRequestAnimationFrame ||
+      window.webkitRequestAnimationFrame ||
+      window.msRequestAnimationFrame;
+      window.requestAnimationFrame = requestAnimationFrame;
+    })();
+
+    const WIDTH = window.innerWidth;
+    const HEIGHT = window.innerHeight;
+
+    offscreencanvas.width = WIDTH;
+    offscreencanvas.height = HEIGHT;
+
+    offscreenctx.font = "bold " + WIDTH / 8 + "px arial";
+    offscreenctx.textAlign = 'center';
+    offscreenctx.baseline = 'middle';
+    offscreenctx.fillText("Follow me !!", WIDTH / 2, HEIGHT / 2);
+    const imgData = offscreenctx.getImageData(0, 0, WIDTH, HEIGHT).data;
+
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+
+    const skip = 150;
+    for (let x = 0; x < WIDTH; x += Math.round(WIDTH / skip)) {
+      for (let y = 0; y < HEIGHT; y += Math.round(WIDTH / skip)) {
+        if (imgData[(x + y * WIDTH) * 4 + 3] > skip) {
+          particles.push(new Particle(x, y));
+        }
+      }
+    }
+    amount = particles.length;
+  }
+
+  function render01() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < amount; i++) {
+      let p = particles[i];
+      p.load();
+      p.draw();
+    }
+    frame01 = requestAnimationFrame(render01);
+  }
+  function render02() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < amount; i++) {
+      let p = particles[i];
+      p.circle();
+      p.draw();
+    }
+    frame02 = requestAnimationFrame(render02);
+  }
+  function render03() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < amount; i++) {
+      let p = particles[i];
+      p.font();
+      p.draw();
+    }
+    requestAnimationFrame(render03);
+  }
+})();
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

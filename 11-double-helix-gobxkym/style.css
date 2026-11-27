@@ -1,0 +1,56 @@
+/* basic style */
+html,
+body {
+  position: relative;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at center, #222, #000);
+  perspective: 19em;
+}
+
+div {
+  transform-style: preserve-3d;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  transform: rotate(18deg);
+}
+
+/* rot style */
+.rot {
+  position: absolute;
+  top: 50%;
+  left: calc(110% * var(--k));
+}
+.rot:before, .rot:after {
+  --i: 0;
+  content: "";
+  position: absolute;
+  margin: -1.5vmin;
+  padding: 1.5vmin;
+  background: #87a1a2;
+  border-radius: 50%;
+  animation: r 4s linear calc((0.5 * var(--i) + 6 * var(--k)) *-4s) infinite;
+}
+.rot::after {
+  background-color: #71b2be;
+  --i: 1;
+}
+
+@keyframes r {
+  0% {
+    transform: perspective(9em) rotatex(0deg) translatez(6vmin) rotatex(0deg);
+  }
+  100% {
+    transform: perspective(9em) rotatex(1turn) translatez(6vmin) rotatex(-1turn);
+  }
+}

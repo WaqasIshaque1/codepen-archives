@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="/apple-touch-icon.png" />
+
+    <meta name="apple-mobile-web-app-title" content="Waqas Ishaque">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    
+
+
+
+  
+  
+
+  <title>Double Helix #01</title>
+
+    
+  
+  
+  
+  
+<style>
+/* basic style */
+html,
+body {
+  position: relative;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at center, #222, #000);
+  perspective: 19em;
+}
+
+div {
+  transform-style: preserve-3d;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  transform: rotate(18deg);
+}
+
+/* rot style */
+.rot {
+  position: absolute;
+  top: 50%;
+  left: calc(110% * var(--k));
+}
+.rot:before, .rot:after {
+  --i: 0;
+  content: "";
+  position: absolute;
+  margin: -1.5vmin;
+  padding: 1.5vmin;
+  background: #87a1a2;
+  border-radius: 50%;
+  animation: r 4s linear calc((0.5 * var(--i) + 6 * var(--k)) *-4s) infinite;
+}
+.rot::after {
+  background-color: #71b2be;
+  --i: 1;
+}
+
+@keyframes r {
+  0% {
+    transform: perspective(9em) rotatex(0deg) translatez(6vmin) rotatex(0deg);
+  }
+  100% {
+    transform: perspective(9em) rotatex(1turn) translatez(6vmin) rotatex(-1turn);
+  }
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div class="container">
+  <div class="rot" style="--k: 0.00000"></div>
+  <div class="rot" style="--k: 0.01250"></div>
+  <div class="rot" style="--k: 0.02500"></div>
+  <div class="rot" style="--k: 0.03750"></div>
+  <div class="rot" style="--k: 0.05000"></div>
+  <div class="rot" style="--k: 0.06250"></div>
+  <div class="rot" style="--k: 0.07500"></div>
+  <div class="rot" style="--k: 0.08750"></div>
+  <div class="rot" style="--k: 0.10000"></div>
+  <div class="rot" style="--k: 0.11250"></div>
+  <div class="rot" style="--k: 0.12500"></div>
+  <div class="rot" style="--k: 0.13750"></div>
+  <div class="rot" style="--k: 0.15000"></div>
+  <div class="rot" style="--k: 0.16250"></div>
+  <div class="rot" style="--k: 0.17500"></div>
+  <div class="rot" style="--k: 0.18750"></div>
+  <div class="rot" style="--k: 0.20000"></div>
+  <div class="rot" style="--k: 0.21250"></div>
+  <div class="rot" style="--k: 0.22500"></div>
+  <div class="rot" style="--k: 0.23750"></div>
+  <div class="rot" style="--k: 0.25000"></div>
+  <div class="rot" style="--k: 0.26250"></div>
+  <div class="rot" style="--k: 0.27500"></div>
+  <div class="rot" style="--k: 0.28750"></div>
+  <div class="rot" style="--k: 0.30000"></div>
+  <div class="rot" style="--k: 0.31250"></div>
+  <div class="rot" style="--k: 0.32500"></div>
+  <div class="rot" style="--k: 0.33750"></div>
+  <div class="rot" style="--k: 0.35000"></div>
+  <div class="rot" style="--k: 0.36250"></div>
+  <div class="rot" style="--k: 0.37500"></div>
+  <div class="rot" style="--k: 0.38750"></div>
+  <div class="rot" style="--k: 0.40000"></div>
+  <div class="rot" style="--k: 0.41250"></div>
+  <div class="rot" style="--k: 0.42500"></div>
+  <div class="rot" style="--k: 0.43750"></div>
+  <div class="rot" style="--k: 0.45000"></div>
+  <div class="rot" style="--k: 0.46250"></div>
+  <div class="rot" style="--k: 0.47500"></div>
+  <div class="rot" style="--k: 0.48750"></div>
+  <div class="rot" style="--k: 0.50000"></div>
+  <div class="rot" style="--k: 0.51250"></div>
+  <div class="rot" style="--k: 0.52500"></div>
+  <div class="rot" style="--k: 0.53750"></div>
+  <div class="rot" style="--k: 0.55000"></div>
+  <div class="rot" style="--k: 0.56250"></div>
+  <div class="rot" style="--k: 0.57500"></div>
+  <div class="rot" style="--k: 0.58750"></div>
+  <div class="rot" style="--k: 0.60000"></div>
+  <div class="rot" style="--k: 0.61250"></div>
+  <div class="rot" style="--k: 0.62500"></div>
+  <div class="rot" style="--k: 0.63750"></div>
+  <div class="rot" style="--k: 0.65000"></div>
+  <div class="rot" style="--k: 0.66250"></div>
+  <div class="rot" style="--k: 0.67500"></div>
+  <div class="rot" style="--k: 0.68750"></div>
+  <div class="rot" style="--k: 0.70000"></div>
+  <div class="rot" style="--k: 0.71250"></div>
+  <div class="rot" style="--k: 0.72500"></div>
+  <div class="rot" style="--k: 0.73750"></div>
+  <div class="rot" style="--k: 0.75000"></div>
+  <div class="rot" style="--k: 0.76250"></div>
+  <div class="rot" style="--k: 0.77500"></div>
+  <div class="rot" style="--k: 0.78750"></div>
+  <div class="rot" style="--k: 0.80000"></div>
+  <div class="rot" style="--k: 0.81250"></div>
+  <div class="rot" style="--k: 0.82500"></div>
+  <div class="rot" style="--k: 0.83750"></div>
+  <div class="rot" style="--k: 0.85000"></div>
+  <div class="rot" style="--k: 0.86250"></div>
+  <div class="rot" style="--k: 0.87500"></div>
+  <div class="rot" style="--k: 0.88750"></div>
+  <div class="rot" style="--k: 0.90000"></div>
+  <div class="rot" style="--k: 0.91250"></div>
+  <div class="rot" style="--k: 0.92500"></div>
+  <div class="rot" style="--k: 0.93750"></div>
+  <div class="rot" style="--k: 0.95000"></div>
+  <div class="rot" style="--k: 0.96250"></div>
+  <div class="rot" style="--k: 0.97500"></div>
+  <div class="rot" style="--k: 0.98750"></div>
+</div>
+  
+  
+  
+</body>
+
+</html>
